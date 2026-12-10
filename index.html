@@ -419,6 +419,9 @@ function sanitizeInputs(ticketRaw, phoneRaw) {
  * CONSULTA PRINCIPAL
  ************************************************************/
 
+// =================================================================
+// BUSCADOR DE PEDIDO · VALIDACIONES Y MENSAJES ESPECÍFICOS
+// =================================================================
 async function handleSearch(e) {
 
     if (e) {
@@ -440,13 +443,20 @@ async function handleSearch(e) {
         cleanPhone
     } = sanitizeInputs(rawTicket, rawPhone);
 
-    // Validación antes de realizar la consulta.
-    if (!cleanTicket || cleanPhone.length !== 9) {
-        alert('Comprueba el número de ticket y el teléfono móvil.');
+    // 1. Validación previa: falta ticket o falta teléfono.
+    if (!cleanTicket) {
+        alert('Falta el número de ticket.');
+        document.getElementById('ticket-input').focus();
         return;
     }
 
-    // Guardar o eliminar el teléfono según la elección del cliente.
+    if (!cleanPhone || cleanPhone.length !== 9) {
+        alert('Falta el número de teléfono o no tiene 9 dígitos.');
+        document.getElementById('phone-input').focus();
+        return;
+    }
+
+    // 2. Guardar o eliminar el teléfono según la elección del cliente.
     if (document.getElementById('remember-phone').checked) {
         localStorage.setItem('mimos_client_phone', cleanPhone);
     } else {
@@ -485,11 +495,23 @@ async function handleSearch(e) {
 
         } else {
 
+            // 3. Distinguir teléfono incorrecto, ticket incorrecto u otro mensaje del script.
+            let msgVisible = 'No se ha encontrado ningún pedido con esos datos.';
+
+            if (data && data.codigoError === 'TELEFONO_INCORRECTO') {
+                msgVisible = data.mensaje || data.error || 'Teléfono incorrecto para este ticket.';
+            } else if (data && data.codigoError === 'TICKET_INCORRECTO') {
+                msgVisible = data.mensaje || data.error || 'Ticket incorrecto o no encontrado.';
+            } else if (data && (data.mensaje || data.error)) {
+                msgVisible = data.mensaje || data.error;
+            }
+
             console.error(
                 'Consulta no encontrada:',
-                data ? data.error : 'Respuesta vacía'
+                msgVisible
             );
 
+            setNotFoundMessage_(msgVisible);
             document.getElementById('card-not-found')
                 .classList.remove('hidden');
         }
@@ -500,6 +522,10 @@ async function handleSearch(e) {
 
         document.getElementById('loading-state')
             .classList.add('hidden');
+
+        setNotFoundMessage_(
+            'No se pudo completar la consulta. Inténtalo de nuevo en unos segundos.'
+        );
 
         document.getElementById('card-not-found')
             .classList.remove('hidden');
@@ -513,6 +539,22 @@ async function handleSearch(e) {
     }
 }
 
+// =================================================================
+// ACTUALIZAR TEXTO DENTRO DE #card-not-found
+// =================================================================
+function setNotFoundMessage_(texto) {
+    const card = document.getElementById('card-not-found');
+    if (!card) return;
+
+    // Busca un elemento marcado con data-not-found-msg o el primer <p> de la tarjeta
+    const target =
+        card.querySelector('[data-not-found-msg]') ||
+        card.querySelector('p');
+
+    if (target) {
+        target.textContent = texto;
+    }
+}
 
 /************************************************************
  * CONSULTA JSONP
