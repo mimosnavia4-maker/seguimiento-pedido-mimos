@@ -1,12 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estado de tu Pedido · Tintorería Mimos</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
@@ -15,16 +14,17 @@
         }
     </style>
 </head>
+
 <body class="min-h-screen text-slate-800 flex flex-col justify-between">
 
-<!-- CABECERA DE MARCA -->
+<!-- CABECERA -->
 <header class="bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-700 text-white shadow-lg">
     <div class="max-w-xl mx-auto px-4 py-6">
         <div class="flex items-center justify-between gap-4">
             <div class="flex items-center gap-3">
                 <span class="bg-white/20 p-2.5 rounded-2xl backdrop-blur-sm shadow-inner">
                     <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a6 6 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
                     </svg>
                 </span>
                 <div>
@@ -43,7 +43,7 @@
 <!-- CONTENIDO PRINCIPAL -->
 <main class="max-w-xl mx-auto px-4 py-6 flex-grow w-full space-y-5">
 
-    <!-- FORMULARIO DE CONSULTA -->
+    <!-- FORMULARIO -->
     <section id="search-section" class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
         <div class="space-y-1">
             <h2 class="text-xl font-bold text-slate-900">¿Cómo va tu ropa? 🧺</h2>
@@ -52,9 +52,8 @@
             </p>
         </div>
 
-        <form id="search-form" onsubmit="handleSearch(event)" class="space-y-4">
+        <form id="search-form" class="space-y-4">
             <div class="space-y-3">
-                <!-- Campo Ticket -->
                 <div>
                     <label for="ticket-input" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                         Nº de Ticket / Resguardo
@@ -66,7 +65,6 @@
                     </div>
                 </div>
 
-                <!-- Campo Teléfono -->
                 <div>
                     <label for="phone-input" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                         Teléfono Móvil
@@ -78,7 +76,6 @@
                     </div>
                 </div>
 
-                <!-- Casilla Recordar Teléfono -->
                 <div class="flex items-center gap-2 pt-1">
                     <input type="checkbox" id="remember-phone" class="w-4 h-4 text-cyan-600 rounded border-slate-300 focus:ring-cyan-500">
                     <label for="remember-phone" class="text-xs text-slate-500 cursor-pointer">
@@ -101,13 +98,13 @@
         </p>
     </section>
 
-    <!-- SPINNER DE CARGA -->
+    <!-- CARGA -->
     <div id="loading-state" class="hidden text-center py-10 space-y-3">
         <div class="inline-block w-10 h-10 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin"></div>
         <p class="text-sm font-semibold text-slate-600">Consultando en el sistema de Tintorería Mimos...</p>
     </div>
 
-    <!-- TARJETA 1: 🟢 PEDIDO LISTO -->
+    <!-- PEDIDO LISTO -->
     <section id="card-ready" class="hidden bg-white rounded-3xl p-6 shadow-md border-2 border-emerald-100 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-4">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">
@@ -125,48 +122,42 @@
             <p class="text-sm font-semibold text-slate-600">Hola <span class="client-name">Cliente</span>, ya puedes pasar a recogerlo cuando quieras 😊</p>
         </div>
 
-        <!-- Desglose de Prendas con 👍 / ❌ -->
         <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-2">
             <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Prendas preparadas:</h4>
-            <ul class="garments-list space-y-2">
-                <!-- Se genera dinámicamente -->
-            </ul>
+            <ul class="garments-list space-y-2"></ul>
         </div>
 
-        <!-- Tienda de Recogida -->
         <div class="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-100 flex items-start justify-between gap-3">
             <div class="space-y-0.5">
                 <span class="text-[11px] font-bold text-emerald-800 uppercase tracking-wider block">📍 Punto de Recogida:</span>
                 <p class="store-name text-sm font-black text-slate-900">Tintorería Mimos Navia</p>
             </div>
-            <a class="store-maps-link shrink-0 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-white px-3 py-2 rounded-xl border border-emerald-200 hover:bg-emerald-50 shadow-sm" target="_blank" href="#">
+            <a class="store-maps-link shrink-0 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-white px-3 py-2 rounded-xl border border-emerald-200 hover:bg-emerald-50 shadow-sm" target="_blank" rel="noopener noreferrer" href="#">
                 <span>🗺️</span> Cómo llegar
             </a>
         </div>
 
-        <!-- Aviso No papel -->
         <div class="bg-slate-100 p-3 rounded-2xl text-[11px] text-slate-600 flex items-center gap-2">
             <span>ℹ️</span>
             <span><strong>No necesitas el resguardo de papel:</strong> basta con enseñar esta pantalla en el mostrador o indicar tu número de ticket.</span>
         </div>
 
-        <!-- Botón Compartir con quien va a recoger -->
-        <a id="share-pickup-btn" href="#" target="_blank"
+        <a id="share-pickup-btn" href="#" target="_blank" rel="noopener noreferrer"
            class="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold py-3.5 px-4 rounded-2xl shadow-md transition-all text-xs sm:text-sm active:scale-[0.99]">
             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.665.989 3.3.15 5.362.151 5.466 0 9.914-4.439 9.917-9.897.002-2.643-1.02-5.129-2.88-6.993C17.18 3.562 14.693 2.54 12.008 2.54c-5.47 0-9.92 4.441-9.923 9.899 0 2.128.56 4.2 1.623 6.007L2.68 21.397l3.967-1.039zM17.15 14.47c-.28-.14-1.65-.81-1.91-.9-.26-.09-.45-.14-.64.14-.19.28-.74.9-.9 1.08-.16.18-.33.2-.61.06-.28-.14-1.18-.43-2.25-1.38-.83-.74-1.39-1.65-1.55-1.93-.17-.28-.02-.43.12-.57.13-.13.28-.33.42-.49.14-.16.19-.28.28-.46.09-.19.05-.35-.02-.49-.07-.14-.64-1.53-.87-2.1-.23-.55-.47-.48-.64-.49-.17-.01-.36-.01-.56-.01-.19 0-.5.07-.76.35-.26.28-1 .98-1 2.39s1.02 2.77 1.16 2.96c.14.19 2 3.05 4.85 4.28.68.29 1.21.47 1.62.6.68.22 1.3.19 1.79.12.55-.08 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.32-.07-.12-.26-.19-.54-.33z"/>
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.665.989 3.3.15 5.362.151 5.466 0 9.914-4.439 9.917-9.897.002-2.643-1.02-5.129-2.88-6.993C17.18 3.562 14.693 2.54 12.008 2.54c-5.47 0-9.92 4.441-9.923 9.899 0 2.128.56 4.2 1.623 6.007L2.68 21.397l3.967-1.039zM17.15 14.47c-.28-.14-1.65-.81-1.91-.9-.26-.09-.45-.14-.64.14-.19.28-.74.9-.9 1.08-.16.18-.33.2-.61.06-.28-.14-1.18-.43-2.25-1.38-.83-.74-1.39-1.65-1.55-1.93-.17-.28-.02-.43.12-.57.13-.13.28-.33.42-.49.14-.19.19-.28.28-.46.09-.19.05-.35-.02-.49-.07-.14-.64-1.53-.87-2.1-.23-.55-.47-.48-.64-.49-.17-.01-.36-.01-.56-.01-.19 0-.5.07-.76.35-.26.28-1 .98-1 2.39s1.02 2.77 1.16 2.96c.14.19 2 3.05 4.85 4.28.68.29 1.21.47 1.62.6.68.22 1.3.19 1.79.12.55-.08 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.32-.07-.12-.26-.19-.54-.33z"/>
             </svg>
             <span>Enviar resguardo a quien vaya a recoger</span>
         </a>
 
         <div class="pt-2 text-center">
-            <button onclick="resetSearch()" class="text-xs font-bold text-slate-400 hover:text-slate-600 transition-colors">
+            <button type="button" onclick="resetSearch()" class="text-xs font-bold text-slate-400 hover:text-slate-600 transition-colors">
                 ← Consultar otro ticket
             </button>
         </div>
     </section>
 
-    <!-- TARJETA 2: 🔵 EN PROCESO -->
+    <!-- PEDIDO EN PROCESO -->
     <section id="card-in-progress" class="hidden bg-white rounded-3xl p-6 shadow-md border-2 border-cyan-100 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-4">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">
@@ -184,49 +175,42 @@
             <p class="text-sm text-slate-600">Hola <span class="client-name">Cliente</span>, tus prendas están en proceso en el taller.</p>
         </div>
 
-        <!-- Fecha Prevista -->
         <div class="bg-cyan-50 p-4 rounded-2xl border border-cyan-100 text-center space-y-1">
             <span class="text-[11px] font-bold text-cyan-800 uppercase tracking-wider block">📅 Fecha Prevista de Entrega:</span>
             <p id="prog-date" class="text-xl font-black text-cyan-950">--/--/----</p>
             <p class="text-[11px] text-cyan-700">Esta es la fecha estimada para tener tu ropa lista en tienda.</p>
         </div>
 
-        <!-- Desglose de Prendas con 👍 / ❌ -->
         <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-2">
             <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Estado por prenda:</h4>
-            <ul class="garments-list space-y-2">
-                <!-- Se genera dinámicamente -->
-            </ul>
+            <ul class="garments-list space-y-2"></ul>
         </div>
 
-        <!-- Tienda de Recogida -->
         <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex items-center justify-between gap-3">
             <div class="space-y-0.5">
                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">📍 Se recogerá en:</span>
                 <p class="store-name text-sm font-black text-slate-900">Tintorería Mimos Navia</p>
             </div>
-            <a class="store-maps-link shrink-0 inline-flex items-center gap-1 text-xs font-bold text-slate-700 bg-white px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100" target="_blank" href="#">
+            <a class="store-maps-link shrink-0 inline-flex items-center gap-1 text-xs font-bold text-slate-700 bg-white px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100" target="_blank" rel="noopener noreferrer" href="#">
                 <span>🗺️</span> Mapa
             </a>
         </div>
 
         <div class="pt-2 text-center space-y-3">
-            <a id="prog-whatsapp-btn" href="#" target="_blank"
+            <a id="prog-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold px-6 py-3 rounded-2xl shadow-sm transition-all text-xs active:scale-[0.99] w-full sm:w-auto">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.665.989 3.3.15 5.362.151 5.466 0 9.914-4.439 9.917-9.897.002-2.643-1.02-5.129-2.88-6.993C17.18 3.562 14.693 2.54 12.008 2.54c-5.47 0-9.92 4.441-9.923 9.899 0 2.128.56 4.2 1.623 6.007L2.68 21.397l3.967-1.039zM17.15 14.47c-.28-.14-1.65-.81-1.91-.9-.26-.09-.45-.14-.64.14-.19.28-.74.9-.9 1.08-.16.18-.33.2-.61.06-.28-.14-1.18-.43-2.25-1.38-.83-.74-1.39-1.65-1.55-1.93-.17-.28-.02-.43.12-.57.13-.13.28-.33.42-.49.14-.16.19-.28.28-.46.09-.19.05-.35-.02-.49-.07-.14-.64-1.53-.87-2.1-.23-.55-.47-.48-.64-.49-.17-.01-.36-.01-.56-.01-.19 0-.5.07-.76.35-.26.28-1 .98-1 2.39s1.02 2.77 1.16 2.96c.14.19 2 3.05 4.85 4.28.68.29 1.21.47 1.62.6.68.22 1.3.19 1.79.12.55-.08 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.32-.07-.12-.26-.19-.54-.33z"/>
-                </svg>
+                <span>💬</span>
                 <span>¿Dudas sobre este pedido? Habla con nosotros</span>
             </a>
             <div>
-                <button onclick="resetSearch()" class="text-xs font-bold text-slate-400 hover:text-slate-600 transition-colors block mx-auto">
+                <button type="button" onclick="resetSearch()" class="text-xs font-bold text-slate-400 hover:text-slate-600 transition-colors block mx-auto">
                     ← Consultar otro ticket
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- TARJETA 3: ⚪ PEDIDO YA ENTREGADO -->
+    <!-- PEDIDO ENTREGADO -->
     <section id="card-delivered" class="hidden bg-white rounded-3xl p-6 shadow-md border-2 border-slate-200 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-4">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">
@@ -246,12 +230,9 @@
             <p id="deliv-date" class="text-lg font-black text-slate-900 pt-1">--/--/----</p>
         </div>
 
-        <!-- Prendas retiradas con 👍 -->
         <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-2">
             <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Prendas retiradas:</h4>
-            <ul class="garments-list space-y-2">
-                <!-- Se genera dinámicamente -->
-            </ul>
+            <ul class="garments-list space-y-2"></ul>
         </div>
 
         <div class="text-[11px] text-slate-400 text-center">
@@ -259,18 +240,18 @@
         </div>
 
         <div class="pt-2 text-center space-y-3">
-            <a id="deliv-whatsapp-btn" href="#" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-slate-800">
+            <a id="deliv-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-slate-800">
                 <span>💬</span> ¿Crees que hay un error? Consúltanos por WhatsApp
             </a>
             <div>
-                <button onclick="resetSearch()" class="text-xs font-bold text-slate-400 hover:text-slate-600 transition-colors block mx-auto">
+                <button type="button" onclick="resetSearch()" class="text-xs font-bold text-slate-400 hover:text-slate-600 transition-colors block mx-auto">
                     ← Consultar otro ticket
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- TARJETA 4: 📦🕰️ PEDIDO ANTERIOR / ARCHIVADO (DINÁMICO) -->
+    <!-- PEDIDO ARCHIVADO -->
     <section id="card-archived" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-amber-200 text-center space-y-5">
         <span class="text-4xl block">📦🕰️</span>
         <div class="space-y-1.5">
@@ -288,19 +269,19 @@
             <a href="tel:986125141" class="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-4 rounded-2xl text-xs transition-colors">
                 <span>📞</span> Llamar a Tienda Navia
             </a>
-            <a id="arch-whatsapp-btn" href="#" target="_blank" class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 px-4 rounded-2xl text-xs transition-colors">
+            <a id="arch-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 px-4 rounded-2xl text-xs transition-colors">
                 <span>💬</span> Consultar en WhatsApp
             </a>
         </div>
 
         <div class="pt-2 text-center">
-            <button onclick="resetSearch()" class="text-xs font-bold text-slate-400 hover:text-slate-600 transition-colors">
+            <button type="button" onclick="resetSearch()" class="text-xs font-bold text-slate-400 hover:text-slate-600 transition-colors">
                 ← Volver a intentar
             </button>
         </div>
     </section>
 
-    <!-- TARJETA 5: ❌ NO ENCONTRADO (ERRATA O NO COINCIDE) -->
+    <!-- NO ENCONTRADO -->
     <section id="card-not-found" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-rose-200 text-center space-y-5">
         <span class="text-4xl block">🔍❌</span>
         <div class="space-y-1">
@@ -314,214 +295,675 @@
             <a href="tel:986125141" class="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-4 rounded-2xl text-xs transition-colors">
                 <span>📞</span> Llamar a Tienda Navia
             </a>
-            <a href="https://wa.me/34655536844?text=Hola,%20tengo%20un%20problema%20al%20consultar%20mi%20ticket" target="_blank" class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 px-4 rounded-2xl text-xs transition-colors">
+            <a href="https://wa.me/34655536844?text=Hola,%20tengo%20un%20problema%20al%20consultar%20mi%20ticket" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 px-4 rounded-2xl text-xs transition-colors">
                 <span>💬</span> WhatsApp de Ayuda
             </a>
         </div>
 
         <div class="pt-2 text-center">
-            <button onclick="resetSearch()" class="text-xs font-bold text-slate-400 hover:text-slate-600 transition-colors">
+            <button type="button" onclick="resetSearch()" class="text-xs font-bold text-slate-400 hover:text-slate-600 transition-colors">
                 ← Volver a intentar
             </button>
         </div>
     </section>
 
-    <!-- BANNER DISCRETO SI TIENE OTRO PEDIDO ACTIVO -->
+    <!-- OTRO PEDIDO PENDIENTE -->
     <div id="linked-order-banner" class="hidden bg-indigo-50 border border-indigo-200 p-4 rounded-2xl flex items-center justify-between text-xs text-indigo-900">
-        <span>🧺 Tienes otro encargo activo (<strong id="linked-ticket-num">#------</strong>).</span>
-        <button onclick="loadLinkedOrder()" class="font-bold underline text-indigo-700 hover:text-indigo-900">Ver pedido →</button>
+        <span>🧺 Tienes otro encargo activo (<strong id="linked-ticket-num">pendiente</strong>).</span>
+        <button type="button" onclick="loadLinkedOrder()" class="font-bold underline text-indigo-700 hover:text-indigo-900">Ver pedido →</button>
     </div>
 
 </main>
 
-<!-- PIE DE PÁGINA -->
+<!-- PIE -->
 <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs space-y-2 border-t border-slate-800">
     <p class="text-slate-500 text-[11px]">© 2026 Tintorería Mimos · Cuidado textil en Vigo</p>
     <div class="flex justify-center gap-4 text-[11px] text-cyan-400">
-        <a href="https://www.tintoreriamimos.es" target="_blank" class="hover:underline">www.tintoreriamimos.es</a>
+        <a href="https://www.tintoreriamimos.es" target="_blank" rel="noopener noreferrer" class="hover:underline">www.tintoreriamimos.es</a>
     </div>
 </footer>
 
-<!-- SCRIPT CON CONEXIÓN REAL AL CSV Y CERO DATOS DE PRUEBA -->
+
+<!-- CONEXIÓN CON GOOGLE APPS SCRIPT -->
 <script>
-    // Enlace directo a tu Google Apps Script que lee Prueba1.csv
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxJH-fyNg8WyradB5TqK4QpD2eNRNEpwHPjQlKhdgDtv4et0stzfjxvvORn0VFXgtx39Q/exec";
+'use strict';
 
-    let currentFoundOrder = null;
-    let currentLinkedTicket = null;
+/*
+ * URL NUEVA de la aplicación web de Google Apps Script.
+ * No utilizar la URL antigua.
+ */
+const APPS_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbynqZRGiyKEOTRk8lvN_W51wbwjbnb7qw5OU2nCh_EILLKnCzw5GZdi4UGSp9ymqQ5m/exec";
 
-    document.addEventListener("DOMContentLoaded", () => {
-        // Cargar teléfono recordado si el cliente guardó la casilla
-        const savedPhone = localStorage.getItem('mimos_client_phone');
-        if (savedPhone) {
-            document.getElementById('phone-input').value = savedPhone;
-            document.getElementById('remember-phone').checked = true;
+let currentFoundOrder = null;
+let currentLinkedTicket = null;
+let consultaEnCurso = false;
+
+
+/************************************************************
+ * INICIO
+ ************************************************************/
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const savedPhone = localStorage.getItem('mimos_client_phone');
+
+    if (savedPhone) {
+        document.getElementById('phone-input').value = savedPhone;
+        document.getElementById('remember-phone').checked = true;
+    }
+
+    // Registrar el formulario sin depender de un evento HTML inline.
+    document.getElementById('search-form').addEventListener(
+        'submit',
+        handleSearch
+    );
+
+    // Recuperar datos de un enlace QR o compartido.
+    const params = new URLSearchParams(window.location.search);
+
+    const ticketParam =
+        params.get('t') ||
+        params.get('ticket');
+
+    const phoneParam =
+        params.get('p') ||
+        params.get('tel') ||
+        params.get('telefono');
+
+    if (ticketParam) {
+        document.getElementById('ticket-input').value = ticketParam;
+    }
+
+    if (phoneParam) {
+        document.getElementById('phone-input').value = phoneParam;
+    }
+
+    // Si llega un enlace con ticket y teléfono, consultar automáticamente.
+    if (ticketParam && phoneParam) {
+        document.getElementById('search-form').requestSubmit();
+    }
+});
+
+
+/************************************************************
+ * LIMPIEZA DE DATOS
+ ************************************************************/
+
+function sanitizeInputs(ticketRaw, phoneRaw) {
+
+    const cleanTicket = String(ticketRaw || '')
+        .replace(/[^0-9]/g, '')
+        .trim();
+
+    let cleanPhone = String(phoneRaw || '')
+        .replace(/[^0-9]/g, '')
+        .trim();
+
+    if (cleanPhone.startsWith('34') && cleanPhone.length > 9) {
+        cleanPhone = cleanPhone.substring(2);
+    }
+
+    if (cleanPhone.length > 9) {
+        cleanPhone = cleanPhone.slice(-9);
+    }
+
+    return {
+        cleanTicket,
+        cleanPhone
+    };
+}
+
+
+/************************************************************
+ * CONSULTA PRINCIPAL
+ ************************************************************/
+
+async function handleSearch(e) {
+
+    if (e) {
+        e.preventDefault();
+    }
+
+    if (consultaEnCurso) {
+        return;
+    }
+
+    const rawTicket =
+        document.getElementById('ticket-input').value;
+
+    const rawPhone =
+        document.getElementById('phone-input').value;
+
+    const {
+        cleanTicket,
+        cleanPhone
+    } = sanitizeInputs(rawTicket, rawPhone);
+
+    // Validación antes de realizar la consulta.
+    if (!cleanTicket || cleanPhone.length !== 9) {
+        alert('Comprueba el número de ticket y el teléfono móvil.');
+        return;
+    }
+
+    // Guardar o eliminar el teléfono según la elección del cliente.
+    if (document.getElementById('remember-phone').checked) {
+        localStorage.setItem('mimos_client_phone', cleanPhone);
+    } else {
+        localStorage.removeItem('mimos_client_phone');
+    }
+
+    consultaEnCurso = true;
+
+    hideAllCards();
+
+    document.getElementById('loading-state').classList.remove('hidden');
+
+    const boton = document.getElementById('btn-submit');
+    boton.disabled = true;
+    boton.classList.add('opacity-60');
+
+    try {
+
+        const data = await consultarConJsonp(
+            cleanTicket,
+            cleanPhone
+        );
+
+        document.getElementById('loading-state').classList.add('hidden');
+
+        if (data && data.encontrado) {
+
+            displayOrder(data);
+
+        } else if (data && data.esAntiguo) {
+
+            showArchivedCard(
+                cleanTicket,
+                data.ticketMinimo || '---'
+            );
+
+        } else {
+
+            console.error(
+                'Consulta no encontrada:',
+                data ? data.error : 'Respuesta vacía'
+            );
+
+            document.getElementById('card-not-found')
+                .classList.remove('hidden');
         }
 
-        // Auto-rellenar si escanean un QR tipo: seguimiento.html?t=66566&p=657053906
-        const params = new URLSearchParams(window.location.search);
-        const ticketParam = params.get('t') || params.get('ticket');
-        const phoneParam = params.get('p') || params.get('tel') || params.get('telefono');
+    } catch (err) {
 
-        if (ticketParam) document.getElementById('ticket-input').value = ticketParam;
-        if (phoneParam) document.getElementById('phone-input').value = phoneParam;
+        console.error('Error consultando pedido:', err);
 
-        if (ticketParam && phoneParam) {
-            document.getElementById('search-form').dispatchEvent(new Event('submit'));
+        document.getElementById('loading-state')
+            .classList.add('hidden');
+
+        document.getElementById('card-not-found')
+            .classList.remove('hidden');
+
+    } finally {
+
+        consultaEnCurso = false;
+
+        boton.disabled = false;
+        boton.classList.remove('opacity-60');
+    }
+}
+
+
+/************************************************************
+ * CONSULTA JSONP
+ * Evita el bloqueo CORS de Google Apps Script.
+ ************************************************************/
+
+function consultarConJsonp(ticket, telefono) {
+
+    return new Promise(function (resolve, reject) {
+
+        const callbackName =
+            'mimosCallback_' +
+            Date.now() +
+            '_' +
+            Math.floor(Math.random() * 1000000);
+
+        const script = document.createElement('script');
+
+        let finalizado = false;
+
+        const timeout = setTimeout(function () {
+
+            terminar();
+
+            reject(
+                new Error('Tiempo de espera agotado al consultar el pedido.')
+            );
+
+        }, 20000);
+
+
+        function terminar() {
+
+            if (finalizado) {
+                return;
+            }
+
+            finalizado = true;
+
+            clearTimeout(timeout);
+
+            delete window[callbackName];
+
+            script.onerror = null;
+
+            if (script.parentNode) {
+                script.parentNode.removeChild(script);
+            }
         }
+
+
+        // Google Apps Script ejecutará esta función con el resultado.
+        window[callbackName] = function (data) {
+
+            terminar();
+
+            resolve(data);
+        };
+
+
+        script.onerror = function () {
+
+            terminar();
+
+            reject(
+                new Error('No se pudo conectar con Google Apps Script.')
+            );
+        };
+
+
+        const parametros = new URLSearchParams({
+
+            action: 'consultar_cliente',
+
+            ticket: ticket,
+
+            telefono: telefono,
+
+            callback: callbackName
+
+        });
+
+
+        script.src =
+            APPS_SCRIPT_URL +
+            '?' +
+            parametros.toString();
+
+
+        document.body.appendChild(script);
+
+    });
+}
+
+
+/************************************************************
+ * ESCAPAR TEXTO ANTES DE INSERTARLO EN HTML
+ ************************************************************/
+
+function escapeHtml(valor) {
+
+    return String(valor == null ? '' : valor)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+
+/************************************************************
+ * TARJETA DE PEDIDO ARCHIVADO
+ ************************************************************/
+
+function showArchivedCard(ticket, minTicket) {
+
+    document.querySelectorAll('.ticket-num').forEach(function (el) {
+        el.innerText = '#' + ticket;
     });
 
-    // Limpieza automática de datos tecleados (#, +34, espacios)
-    function sanitizeInputs(ticketRaw, phoneRaw) {
-        const cleanTicket = ticketRaw.replace(/[^0-9]/g, '').trim();
+    document.getElementById('arch-min-ticket').innerText =
+        '#' + minTicket;
 
-        let cleanPhone = phoneRaw.replace(/[^0-9]/g, '').trim();
-        if (cleanPhone.startsWith('34') && cleanPhone.length > 9) {
-            cleanPhone = cleanPhone.substring(2);
+    const waMsg = encodeURIComponent(
+        'Hola, Tintorería Mimos 👋 Os consulto por el resguardo antiguo #' +
+        ticket +
+        ' que ya no figura en la web de este mes.'
+    );
+
+    document.getElementById('arch-whatsapp-btn').href =
+        'https://wa.me/34655536844?text=' + waMsg;
+
+    document.getElementById('card-archived')
+        .classList.remove('hidden');
+}
+
+
+/************************************************************
+ * MOSTRAR PEDIDO
+ ************************************************************/
+
+function displayOrder(order) {
+
+    currentFoundOrder = order;
+    currentLinkedTicket = null;
+
+    const prendas = Array.isArray(order.prendas)
+        ? order.prendas
+        : [];
+
+    const estadoGeneral = String(order.estado || '')
+        .trim()
+        .toUpperCase();
+
+    // Datos comunes.
+    document.querySelectorAll('.ticket-num').forEach(function (el) {
+        el.innerText = '#' + (order.ticket || '');
+    });
+
+    document.querySelectorAll('.client-name').forEach(function (el) {
+        el.innerText = order.nombreCliente || 'Cliente';
+    });
+
+    document.querySelectorAll('.store-name').forEach(function (el) {
+        el.innerText = order.tienda || 'Tintorería Mimos';
+    });
+
+
+    // Enlace a Google Maps.
+    const mapsUrl =
+        'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent(
+            'Tintoreria Mimos ' + (order.tienda || '') + ' Vigo'
+        );
+
+    document.querySelectorAll('.store-maps-link').forEach(function (el) {
+        el.href = mapsUrl;
+    });
+
+
+    // WhatsApp de consultas.
+    const waMsg = encodeURIComponent(
+        'Hola, Tintorería Mimos 👋 Tengo una consulta sobre mi pedido #' +
+        order.ticket +
+        ' a nombre de ' +
+        (order.nombreCliente || 'cliente') +
+        '.'
+    );
+
+    const waUrl = 'https://wa.me/34655536844?text=' + waMsg;
+
+    document.getElementById('prog-whatsapp-btn').href = waUrl;
+    document.getElementById('deliv-whatsapp-btn').href = waUrl;
+
+
+    /********************************************************
+     * ESTADOS POR PRENDA
+     ********************************************************/
+
+    const garmentsHtml = prendas.map(function (p) {
+
+        const nombre = String(p.nombre || '');
+
+        const nombreLower = nombre.toLowerCase();
+
+        const fechaEntregado = Boolean(p.fechaEntregado);
+
+        const estaTerminada =
+            p.terminado === true ||
+            String(p.terminado).toLowerCase() === 'true';
+
+        const isReady = estaTerminada || fechaEntregado;
+
+        let icono = '👕';
+
+        if (nombreLower.includes('alfombra')) {
+            icono = '🧶';
+        } else if (nombreLower.includes('colada')) {
+            icono = '🧺';
         }
-        cleanPhone = cleanPhone.slice(-9);
 
-        return { cleanTicket, cleanPhone };
+        return `
+            <li class="flex items-center justify-between gap-2 p-2.5 sm:p-3 rounded-2xl bg-white border border-slate-100 shadow-sm text-xs sm:text-sm">
+                <span class="font-bold text-slate-800 flex items-center gap-2 min-w-0">
+                    <span class="text-base">${icono}</span>
+                    <span class="break-words">${escapeHtml(nombre)}</span>
+                </span>
+
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl font-extrabold text-xs ${
+                    isReady
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : 'bg-rose-50 text-rose-700 border border-rose-200'
+                }">
+                    <span>${isReady ? '👍' : '❌'}</span>
+                    <span>${isReady ? 'Listo' : 'En taller'}</span>
+                </span>
+            </li>
+        `;
+
+    }).join('');
+
+
+    document.querySelectorAll('.garments-list').forEach(function (el) {
+        el.innerHTML = garmentsHtml;
+    });
+
+
+    /********************************************************
+     * DETERMINAR ESTADO REAL DEL PEDIDO
+     ********************************************************/
+
+    const todasEntregadas =
+        prendas.length > 0 &&
+        prendas.every(function (p) {
+            return Boolean(p.fechaEntregado);
+        });
+
+    const todasListas =
+        prendas.length > 0 &&
+        prendas.every(function (p) {
+
+            const terminado =
+                p.terminado === true ||
+                String(p.terminado).toLowerCase() === 'true';
+
+            return terminado || Boolean(p.fechaEntregado);
+        });
+
+
+    // Fecha de entrega: obtener la fecha disponible de las prendas.
+    const fechasEntregado = prendas
+        .map(function (p) {
+            return p.fechaEntregado;
+        })
+        .filter(Boolean);
+
+    const fechaEntregaTexto = fechasEntregado.length
+        ? fechasEntregado[fechasEntregado.length - 1]
+        : 'Recientemente';
+
+
+    if (todasEntregadas || estadoGeneral === 'ENTREGADO') {
+
+        document.getElementById('deliv-date').innerText =
+            fechaEntregaTexto;
+
+        document.getElementById('card-delivered')
+            .classList.remove('hidden');
+
+    } else if (todasListas || estadoGeneral === 'LISTO') {
+
+        setupShareButton(order);
+
+        document.getElementById('card-ready')
+            .classList.remove('hidden');
+
+    } else {
+
+        document.getElementById('prog-date').innerText =
+            order.fechaPrevista || 'En los próximos días';
+
+        document.getElementById('card-in-progress')
+            .classList.remove('hidden');
     }
 
-    async function handleSearch(e) {
-        if (e) e.preventDefault();
-        const rawTicket = document.getElementById('ticket-input').value;
-        const rawPhone = document.getElementById('phone-input').value;
 
-        const { cleanTicket, cleanPhone } = sanitizeInputs(rawTicket, rawPhone);
+    /********************************************************
+     * OTRO PEDIDO PENDIENTE
+     ********************************************************/
 
-        // Guardar o borrar teléfono según checkbox
-        if (document.getElementById('remember-phone').checked && cleanPhone.length === 9) {
-            localStorage.setItem('mimos_client_phone', cleanPhone);
-        } else {
-            localStorage.removeItem('mimos_client_phone');
-        }
+    /*
+     * El Apps Script actual devuelve true/false en
+     * otroTicketPendiente, no el número del otro ticket.
+     *
+     * Por eso mostramos el aviso solo si existe otro pedido,
+     * pero no inventamos un número ni intentamos abrirlo.
+     */
+    const tieneOtroPedido =
+        order.otroTicketPendiente === true ||
+        (
+            typeof order.otroTicketPendiente === 'string' &&
+            order.otroTicketPendiente.length > 0
+        );
 
-        hideAllCards();
-        document.getElementById('loading-state').classList.remove('hidden');
+    if (tieneOtroPedido) {
 
-        try {
-            // Llamada directa a tu Google Apps Script en tiempo real
-            const res = await fetch(`${APPS_SCRIPT_URL}?action=consultar_cliente&ticket=${cleanTicket}&telefono=${cleanPhone}`);
-            const data = await res.json();
-            
-            document.getElementById('loading-state').classList.add('hidden');
+        if (typeof order.otroTicketPendiente === 'string') {
 
-            if (data && data.encontrado) {
-                // 1. Pedido encontrado en el CSV real
-                displayOrder(data);
-            } else if (data && data.esAntiguo) {
-                // 2. Ticket anterior al mínimo del archivo activo de este mes
-                showArchivedCard(cleanTicket, data.ticketMinimo);
-            } else {
-                // 3. No encontrado o error de datos
-                document.getElementById('card-not-found').classList.remove('hidden');
-            }
-        } catch (err) {
-            // Error de conexión o red
-            document.getElementById('loading-state').classList.add('hidden');
-            document.getElementById('card-not-found').classList.remove('hidden');
-        }
-    }
-
-    function showArchivedCard(ticket, minTicket) {
-        document.querySelectorAll('.ticket-num').forEach(el => el.innerText = `#${ticket}`);
-        document.getElementById('arch-min-ticket').innerText = `#${minTicket}`;
-
-        const waMsg = encodeURIComponent(`Hola, Tintorería Mimos 👋 Os consulto por el resguardo antiguo #${ticket} que ya no figura en la web de este mes.`);
-        document.getElementById('arch-whatsapp-btn').href = `https://wa.me/34655536844?text=${waMsg}`;
-
-        document.getElementById('card-archived').classList.remove('hidden');
-    }
-
-    function displayOrder(order) {
-        currentFoundOrder = order;
-
-        // Rellenar datos comunes
-        document.querySelectorAll('.ticket-num').forEach(el => el.innerText = `#${order.ticket}`);
-        document.querySelectorAll('.client-name').forEach(el => el.innerText = order.nombreCliente);
-        document.querySelectorAll('.store-name').forEach(el => el.innerText = order.tienda);
-
-        // Enlace de Google Maps directo a la tienda
-        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Tintoreria Mimos " + order.tienda + " Vigo")}`;
-        document.querySelectorAll('.store-maps-link').forEach(el => el.href = mapsUrl);
-
-        // Configurar enlaces dinámicos de WhatsApp
-        const waMsg = encodeURIComponent(`Hola, Tintorería Mimos 👋 Tengo una consulta sobre mi pedido #${order.ticket} a nombre de ${order.nombreCliente}.`);
-        const waUrl = `https://wa.me/34655536844?text=${waMsg}`;
-        
-        const progWaBtn = document.getElementById('prog-whatsapp-btn');
-        if (progWaBtn) progWaBtn.href = waUrl;
-
-        const delivWaBtn = document.getElementById('deliv-whatsapp-btn');
-        if (delivWaBtn) delivWaBtn.href = waUrl;
-
-        // Renderizar prendas con 👍 o ❌
-        const garmentsHtml = order.prendas.map(p => {
-            const isReady = (p.terminado === true || order.estado === 'LISTO' || order.estado === 'ENTREGADO');
-            return `
-                <li class="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl bg-white border border-slate-100 shadow-sm text-xs sm:text-sm">
-                    <span class="font-bold text-slate-800 flex items-center gap-2">
-                        <span class="text-base">${p.nombre.includes('Alfombra') ? '🧶' : p.nombre.includes('Colada') ? '🧺' : '👕'}</span>
-                        <span>${p.nombre}</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl font-extrabold text-xs ${isReady ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
-                        <span>${isReady ? '👍' : '❌'}</span>
-                        <span>${isReady ? 'Listo' : 'En taller'}</span>
-                    </span>
-                </li>
-            `;
-        }).join('');
-        document.querySelectorAll('.garments-list').forEach(el => el.innerHTML = garmentsHtml);
-
-        // Activar tarjeta según estado real
-        if (order.estado === 'ENTREGADO') {
-            document.getElementById('deliv-date').innerText = order.fechaEntregado || 'Recientemente';
-            document.getElementById('card-delivered').classList.remove('hidden');
-        } else if (order.estado === 'LISTO') {
-            setupShareButton(order);
-            document.getElementById('card-ready').classList.remove('hidden');
-        } else {
-            // EN PROCESO
-            document.getElementById('prog-date').innerText = order.fechaPrevista || 'En los próximos días';
-            document.getElementById('card-in-progress').classList.remove('hidden');
-        }
-
-        // Mostrar banner si tiene otro pedido pendiente
-        if (order.otroTicketPendiente) {
             currentLinkedTicket = order.otroTicketPendiente;
-            document.getElementById('linked-ticket-num').innerText = `#${order.otroTicketPendiente}`;
-            document.getElementById('linked-order-banner').classList.remove('hidden');
+
+            document.getElementById('linked-ticket-num').innerText =
+                '#' + currentLinkedTicket;
+
+        } else {
+
+            document.getElementById('linked-ticket-num').innerText =
+                'otro pedido';
+
         }
+
+        document.getElementById('linked-order-banner')
+            .classList.remove('hidden');
+    }
+}
+
+
+/************************************************************
+ * ENLACE PARA COMPARTIR EL RESGUARDO
+ ************************************************************/
+
+function setupShareButton(order) {
+
+    const telefono =
+        order.telefono ||
+        (
+            order.prendas &&
+            order.prendas.length
+                ? order.prendas[0].telefono
+                : ''
+        );
+
+    const directUrl =
+        window.location.origin +
+        window.location.pathname +
+        '?t=' +
+        encodeURIComponent(order.ticket) +
+        '&p=' +
+        encodeURIComponent(telefono);
+
+    const shareText = encodeURIComponent(
+        '¡Hola! Pásate por Tintorería Mimos (' +
+        order.tienda +
+        ') a recoger la ropa. Es el ticket #' +
+        order.ticket +
+        ' a nombre de ' +
+        order.nombreCliente +
+        '. Ya está listo 😊 Puedes ver el resguardo aquí:\n' +
+        directUrl
+    );
+
+    document.getElementById('share-pickup-btn').href =
+        'https://wa.me/?text=' + shareText;
+}
+
+
+/************************************************************
+ * CARGAR OTRO PEDIDO
+ ************************************************************/
+
+function loadLinkedOrder() {
+
+    if (!currentLinkedTicket) {
+
+        alert(
+            'Sabemos que tienes otro pedido pendiente, pero todavía no tenemos su número disponible para abrirlo directamente. Introduce su ticket para consultarlo.'
+        );
+
+        document.getElementById('ticket-input').focus();
+
+        return;
     }
 
-    function setupShareButton(order) {
-        const directUrl = `${window.location.origin}${window.location.pathname}?t=${order.ticket}&p=${order.telefono}`;
-        const shareText = encodeURIComponent(`¡Hola! Pásate por Tintorería Mimos (${order.tienda}) a recoger la ropa. Es el ticket #${order.ticket} a nombre de ${order.nombreCliente}. Ya está listo 😊 Puedes ver el resguardo aquí:\n${directUrl}`);
-        document.getElementById('share-pickup-btn').href = `https://wa.me/?text=${shareText}`;
-    }
+    document.getElementById('ticket-input').value =
+        currentLinkedTicket;
 
-    function loadLinkedOrder() {
-        if (currentLinkedTicket) {
-            document.getElementById('ticket-input').value = currentLinkedTicket;
-            handleSearch(new Event('submit'));
-        }
-    }
+    document.getElementById('search-form').requestSubmit();
+}
 
-    function resetSearch() {
-        hideAllCards();
-        document.getElementById('search-section').scrollIntoView({ behavior: 'smooth' });
-    }
 
-    function hideAllCards() {
-        document.getElementById('card-ready').classList.add('hidden');
-        document.getElementById('card-in-progress').classList.add('hidden');
-        document.getElementById('card-delivered').classList.add('hidden');
-        document.getElementById('card-archived').classList.add('hidden');
-        document.getElementById('card-not-found').classList.add('hidden');
-        document.getElementById('linked-order-banner').classList.add('hidden');
-    }
+/************************************************************
+ * RESTABLECER FORMULARIO
+ ************************************************************/
+
+function resetSearch() {
+
+    hideAllCards();
+
+    currentFoundOrder = null;
+    currentLinkedTicket = null;
+
+    document.getElementById('search-section')
+        .scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+}
+
+
+/************************************************************
+ * OCULTAR TODAS LAS TARJETAS
+ ************************************************************/
+
+function hideAllCards() {
+
+    const ids = [
+        'card-ready',
+        'card-in-progress',
+        'card-delivered',
+        'card-archived',
+        'card-not-found',
+        'linked-order-banner'
+    ];
+
+    ids.forEach(function (id) {
+        document.getElementById(id).classList.add('hidden');
+    });
+
+    document.getElementById('loading-state')
+        .classList.add('hidden');
+}
+
 </script>
 </body>
 </html>
